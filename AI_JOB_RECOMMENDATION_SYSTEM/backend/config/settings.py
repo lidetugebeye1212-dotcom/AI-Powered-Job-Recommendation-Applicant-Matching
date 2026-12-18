@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "employers",
     "jobs",
     "resumes",
+    "matching",
 ]
 
 
