@@ -51,3 +51,7 @@ class AnalyticsTests(APITestCase):
         plat = self.client.get(reverse("analytics:platform-analytics"))
         self.assertEqual(plat.status_code, status.HTTP_200_OK)
         self.assertEqual(plat.data["users"]["total"], 3)
+
+        health = self.client.get(reverse("health-check"))
+        self.assertEqual(health.status_code, status.HTTP_200_OK)
+        self.assertEqual(health.json()["status"], "ok")
