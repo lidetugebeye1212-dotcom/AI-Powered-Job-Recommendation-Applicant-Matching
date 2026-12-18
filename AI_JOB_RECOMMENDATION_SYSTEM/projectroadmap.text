@@ -1,0 +1,473 @@
+# AI-Powered Job Recommendation and Applicant Matching System
+# Project Roadmap
+
+## 1. Project Overview
+
+The system connects job applicants with suitable employment opportunities using
+structured professional profiles and AI-assisted resume analysis. It provides
+three main interfaces:
+
+- **Job Applicant**: Manage a profile, upload a resume, receive job recommendations,
+  apply for jobs, and track application status.
+- **Employer / Recruiter**: Manage company and job details, review matched candidates,
+  shortlist applicants, and manage the recruitment process.
+- **Administrator**: Manage users and content, monitor platform activity, and review
+  system analytics.
+
+## 2. Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| UI Styling | Tailwind CSS |
+| Backend | Python, Django |
+| API | Django REST Framework |
+| Database | PostgreSQL |
+| AI/ML | Python, Scikit-learn |
+| NLP | spaCy, Sentence Transformers |
+| Resume Parsing | PyMuPDF, python-docx |
+| Background Jobs | Celery and Redis |
+| Authentication | JWT |
+| File Storage | Local storage for development; S3-compatible storage for production |
+| Deployment | Docker, Nginx, HTTPS |
+| Version Control | Git and GitHub |
+
+## 3. Architecture
+
+The application follows a modular, API-first architecture:
+
+1. React sends and receives JSON requests through Django REST Framework.
+2. Django applications manage authentication, profiles, jobs, resumes, matching,
+   applications, recommendations, notifications, and analytics.
+3. PostgreSQL stores users and structured application data.
+4. The AI engine parses resumes and calculates job and applicant match scores.
+5. Celery processes long-running tasks, such as resume parsing and recommendation updates.
+6. Redis provides the task queue and optional application caching.
+7. Object storage preserves uploaded resumes and supporting documents.
+
+### Backend Module Structure
+
+- `accounts` - Authentication, roles, and permissions
+- `applicants` - Applicant profiles and professional information
+- `employers` - Company and recruiter profiles
+- `jobs` - Job postings, categories, locations, and search
+- `resumes` - Resume uploads and parsed data
+- `ai_engine` - Parsing, extraction, similarity, and matching logic
+- `matching` - Match calculations and candidate rankings
+- `recommendations` - Personalized recommendation generation
+- `applications` - Applications and interview workflows
+- `notifications` - User notifications
+- `analytics` - Platform and recruitment statistics
+- `config` - Django settings and top-level routing
+
+## 4. Development Roadmap
+
+### Phase 1: Project Foundation
+
+**Objectives**
+- Establish the development environment and source control.
+- Configure Django, Django REST Framework, and PostgreSQL.
+- Define environment variables and secure configuration.
+- Prepare Docker-based local services.
+
+**Deliverables**
+- Running Django project
+- React application
+- PostgreSQL database
+- Environment configuration
+- Initial Docker setup
+
+**Acceptance Criteria**
+- Frontend and backend start locally with documented commands.
+- Database migrations run successfully.
+- Secrets are not committed to the repository.
+
+### Phase 2: Authentication and Role Management
+
+**Objectives**
+- Implement registration and login.
+- Introduce applicant, employer, and administrator roles.
+- Configure JWT access and refresh tokens.
+- Add role-based and object-level permissions.
+
+**Deliverables**
+- Custom user model
+- Registration and login endpoints
+- Password recovery flow
+- Protected API routes
+
+**Acceptance Criteria**
+- Users can only access resources allowed by their role.
+- Applicants cannot view another applicant's private data.
+- Employers cannot modify jobs owned by another company.
+
+### Phase 3: Applicant Profiles
+
+**Objectives**
+- Create applicant profile management.
+- Store education, experience, skills, and certifications.
+- Validate and normalize profile information.
+
+**Deliverables**
+- Applicant profile API
+- Skills, education, and experience management
+- Profile completion tracking
+
+**Acceptance Criteria**
+- An applicant can create, view, update, and maintain a complete profile.
+- Duplicate skills are prevented or normalized.
+- Profile changes are reflected in recommendations.
+
+### Phase 4: Employers and Job Management
+
+**Objectives**
+- Add company and recruiter profiles.
+- Implement job posting, editing, closing, and deletion.
+- Support categories, locations, work types, and required skills.
+- Add search, filtering, and pagination.
+
+**Deliverables**
+- Company and recruiter APIs
+- Complete job CRUD workflow
+- Job search and filtering
+
+**Acceptance Criteria**
+- Only authorized recruiters can publish and manage vacancies.
+- Closed or expired jobs are excluded from public recommendations.
+- Search and filter results are consistent and paginated.
+
+### Phase 5: Resume Processing
+
+**Objectives**
+- Support PDF and DOCX uploads.
+- Extract text, skills, education, experience, and certifications.
+- Store original files separately from parsed results.
+- Allow applicants to review and correct extraction errors.
+
+**Deliverables**
+- Secure resume upload
+- Parsing background task
+- Parsed profile data
+- Parsing status and error reporting
+
+**Acceptance Criteria**
+- Invalid or unsupported files are rejected.
+- File size and upload types are controlled.
+- A parsed resume never overwrites the original file.
+- Users can correct extracted data.
+
+### Phase 6: AI Matching Engine
+
+**Objectives**
+- Compare applicant skills with job requirements.
+- Account for experience and education where applicable.
+- Use semantic similarity for job descriptions and resume content.
+- Produce a transparent match score with a score breakdown.
+
+**Deliverables**
+- Skill and experience matching
+- Semantic similarity calculation
+- Ranked match results
+- Match explanation data
+
+**Acceptance Criteria**
+- Matching results are reproducible for a fixed data and model version.
+- Each result includes an overall score and criteria-level details.
+- Processing can run asynchronously for large resumes or candidate sets.
+
+### Phase 7: Recommendation Engine
+
+**Objectives**
+- Recommend relevant jobs to applicants.
+- Rank applicants for recruiter job postings.
+- Exclude expired, closed, and unavailable opportunities.
+- Capture recommendation feedback for future improvements.
+
+**Deliverables**
+- Personalized job recommendations
+- Ranked candidate recommendations
+- Recommendation history
+- Feedback API
+
+**Acceptance Criteria**
+- Recommendation lists are relevant, current, and deduplicated.
+- Recommendations respect role and ownership rules.
+- Recruiters receive candidates ranked for a specific job.
+
+### Phase 8: Application and Interview Management
+
+**Objectives**
+- Let applicants submit and withdraw applications.
+- Track application status from submission through interview or closure.
+- Let recruiters review, shortlist, and reject candidates.
+- Manage interview schedules and outcomes.
+
+**Deliverables**
+- Application workflow
+- Recruiter application dashboard
+- Applicant status tracking
+- Interview records
+
+**Acceptance Criteria**
+- An applicant cannot submit duplicate applications.
+- Status changes are permission-controlled and auditable.
+- Applicants receive clear status updates.
+
+### Phase 9: React Frontend
+
+**Objectives**
+- Build role-specific dashboards and navigation.
+- Connect all primary workflows to Django REST APIs.
+- Present recommendations, scores, and application status clearly.
+- Provide responsive and accessible interfaces.
+
+**Deliverables**
+- Applicant interface
+- Employer interface
+- Administrator interface
+- Shared components and API service layer
+
+**Acceptance Criteria**
+- Core workflows work end to end on desktop and mobile layouts.
+- Loading, empty, validation, and error states are handled.
+- Protected routes enforce authentication and role rules.
+
+### Phase 10: Notifications and Analytics
+
+**Objectives**
+- Notify users about application changes and recommendations.
+- Send important email notifications.
+- Provide recruitment and platform analytics.
+- Record key system events for auditing.
+
+**Deliverables**
+- In-app and email notifications
+- Recruiter and administrator dashboards
+- Audit log entries
+
+**Acceptance Criteria**
+- Notifications are linked to the relevant event and user.
+- Analytics do not expose private applicant information.
+- Duplicate notifications are prevented.
+
+### Phase 11: Testing, Security, and Quality
+
+**Objectives**
+- Verify API behavior, frontend workflows, and AI outputs.
+- Test role-based permissions and ownership checks.
+- Secure file uploads and personal data.
+- Evaluate model quality and potential bias.
+
+**Deliverables**
+- Unit and integration tests
+- API tests
+- Security and permission tests
+- AI evaluation report
+
+**Acceptance Criteria**
+- Critical workflows pass automated tests.
+- Unauthorized access attempts return the correct responses.
+- Uploaded files meet type, size, and storage requirements.
+- Known model limitations and bias risks are documented.
+
+### Phase 12: Deployment and Operations
+
+**Objectives**
+- Package backend and frontend for production.
+- Configure production PostgreSQL and secure file storage.
+- Deploy through Docker and Nginx with HTTPS.
+- Add logging, monitoring, backups, and maintenance procedures.
+
+**Deliverables**
+- Production-ready container setup
+- Environment and deployment documentation
+- Backup and restore process
+- Monitoring and health checks
+
+**Acceptance Criteria**
+- Production secrets are managed outside the source code.
+- Database backups are scheduled and restorable.
+- Application logs and health checks are available.
+- Deployment steps are repeatable and documented.
+
+## 5. API Structure
+
+### Authentication
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register/` | Register a user |
+| POST | `/api/auth/login/` | Obtain JWT tokens |
+| POST | `/api/auth/token/refresh/` | Refresh an access token |
+| POST | `/api/auth/logout/` | Log out |
+| GET | `/api/auth/me/` | Get the current user |
+| POST | `/api/auth/password/reset/` | Request password reset |
+
+### Applicant APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET, PUT | `/api/applicants/me/` | View or update applicant profile |
+| GET, POST | `/api/applicants/skills/` | Manage applicant skills |
+| GET, POST | `/api/applicants/education/` | Manage education |
+| GET, POST | `/api/applicants/experience/` | Manage experience |
+
+### Employer APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET, PUT | `/api/employers/profile/` | Manage recruiter profile |
+| POST, GET | `/api/employers/company/` | Create or view company |
+
+### Job APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/jobs/` | List available jobs |
+| POST | `/api/jobs/` | Create a job |
+| GET, PUT, DELETE | `/api/jobs/{id}/` | View, update, or close a job |
+| GET | `/api/jobs/categories/` | List categories |
+| GET | `/api/jobs/search/` | Search and filter jobs |
+
+### Resume APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/resumes/upload/` | Upload a resume |
+| GET | `/api/resumes/` | List an applicant's resumes |
+| GET | `/api/resumes/{id}/` | View resume details |
+| GET | `/api/resumes/{id}/status/` | View parsing status |
+| GET | `/api/resumes/{id}/analysis/` | View extracted information |
+| DELETE | `/api/resumes/{id}/` | Delete a resume |
+
+### Matching and Recommendation APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/matching/analyze-resume/` | Analyze a resume |
+| POST | `/api/matching/match-job/{job_id}/` | Match an applicant with a job |
+| GET | `/api/matching/results/` | View applicant match results |
+| GET | `/api/matching/job/{job_id}/candidates/` | Rank candidates for a job |
+| GET | `/api/matching/results/{id}/` | View match details |
+| GET | `/api/recommendations/jobs/` | Recommend jobs |
+| GET | `/api/recommendations/candidates/` | Recommend candidates |
+| POST | `/api/recommendations/feedback/` | Record recommendation feedback |
+
+### Application APIs
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/applications/` | Apply for a job |
+| GET | `/api/applications/my-applications/` | View applicant applications |
+| GET | `/api/applications/received/` | View received applications |
+| GET | `/api/applications/{id}/` | View application details |
+| PATCH | `/api/applications/{id}/status/` | Update application status |
+| DELETE | `/api/applications/{id}/` | Withdraw an application |
+
+All endpoints must enforce role-based access, authentication, and resource ownership.
+
+## 6. Database Design
+
+The database will be named `ai_job_recommendation_db`.
+
+### Core Data Groups
+
+#### Users and Authentication
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `users` | `id`, `email`, `password`, `role` | Store all system users |
+| `applicant_profiles` | `id`, `user_id`, `full_name`, `phone`, `location` | Store applicant details |
+| `companies` | `id`, `name`, `description`, `website` | Store company information |
+| `employer_profiles` | `id`, `user_id`, `company_id`, `position` | Store recruiter details |
+
+Relationships:
+- A user has one applicant profile or one employer profile, based on role.
+- One company can have multiple employers.
+
+#### Applicant Information
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `skills` | `id`, `name`, `category` | Master skill database |
+| `applicant_skills` | `id`, `applicant_id`, `skill_id`, `proficiency` | Skills owned by applicants |
+| `education` | `id`, `applicant_id`, `institution`, `degree`, `field` | Education history |
+| `experience` | `id`, `applicant_id`, `company`, `position`, `years` | Work experience |
+| `certifications` | `id`, `applicant_id`, `name`, `issuer` | Professional certificates |
+
+#### Jobs
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `job_categories` | `id`, `name` | Job categories |
+| `jobs` | `id`, `company_id`, `title`, `description`, `salary` | Job vacancies |
+| `job_skills` | `id`, `job_id`, `skill_id`, `importance` | Required skills |
+| `job_locations` | `id`, `job_id`, `location`, `work_type` | Job location and arrangement |
+
+#### Resumes
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `resumes` | `id`, `applicant_id`, `file`, `status` | Uploaded CV files |
+| `parsed_resumes` | `id`, `resume_id`, `extracted_text` | Parsed text and structured data |
+| `resume_skills` | `id`, `resume_id`, `skill_id`, `confidence` | Skills extracted from CV |
+
+#### Matching and Recommendations
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `match_results` | `id`, `applicant_id`, `job_id`, `overall_score` | Overall match results |
+| `match_details` | `id`, `match_id`, `criterion`, `score` | Match score breakdown |
+| `recommendations` | `id`, `applicant_id`, `job_id`, `score` | Recommended jobs |
+| `recommendation_events` | `id`, `applicant_id`, `job_id`, `event_type` | Recommendation interactions |
+
+#### Applications
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `applications` | `id`, `applicant_id`, `job_id`, `status` | Job applications |
+| `interviews` | `id`, `application_id`, `interview_date`, `status` | Interview management |
+| `saved_jobs` | `id`, `applicant_id`, `job_id` | Applicant bookmarks |
+
+#### Notifications and Administration
+
+| Table | Important Fields | Purpose |
+|---|---|---|
+| `notifications` | `id`, `user_id`, `message`, `is_read` | User notifications |
+| `reports` | `id`, `reporter_id`, `reported_item`, `status` | Content reports |
+| `audit_logs` | `id`, `user_id`, `action`, `created_at` | Security and activity records |
+
+## 7. Core Entity Relationships
+
+- One user belongs to one primary role.
+- One applicant profile belongs to one user.
+- An applicant can have many skills, education records, experiences, and resumes.
+- A company can have many jobs and employer profiles.
+- A job can require many skills and have many applications.
+- An applicant can apply for a job only once.
+- Matching and recommendation records connect applicants with jobs.
+- Interviews belong to applications.
+- Notifications belong to users.
+
+## 8. Implementation Priorities
+
+### Critical Path
+
+1. Authentication and role-based permissions
+2. Applicant and employer profiles
+3. Job posting and search
+4. Resume upload and parsing
+5. Matching and recommendations
+6. Application workflow
+7. Frontend integration
+8. Notifications and analytics
+9. Testing and deployment
+
+### Recommended Iterations
+
+- **Iteration 1:** Authentication, profiles, and database setup
+- **Iteration 2:** Jobs, resume upload, and applicant management
+- **Iteration 3:** Parsing, matching, and recommendation MVP
+- **Iteration 4:** Applications and recruiter workflows
+- **Iteration 5:** Dashboards, analytics, notifications, and administration
+- **Iteration 6:** Security, testing, deployment, and documentation
